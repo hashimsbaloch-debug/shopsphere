@@ -24,16 +24,6 @@ function button(label, action) {
   return node;
 }
 
-function picker(label, values, current, update) {
-  const field = element('label', label);
-  const select = element('select');
-  for (const value of values) select.add(new Option(value, value));
-  select.value = current;
-  select.addEventListener('change', () => update(select.value));
-  field.append(select);
-  return field;
-}
-
 const key = 'hashim-shopsphere-v1';
 const products = [
   {id: 'notebook', name: 'Grid Notebook', category: 'Desk', price: 1200, detail: 'Dot-grid pages for sketches and notes.'},
@@ -66,7 +56,10 @@ function renderCatalog() {
   if (!visible.length) catalog.append(element('p', 'No matching products.'));
   for (const product of visible) {
     const card = element('article', '', 'card');
-    card.append(element('p', product.category, 'eyebrow'), element('h2', product.name),
+    const photo = element('div', '', 'photo ' + product.id);
+    photo.setAttribute('aria-hidden', 'true');
+    photo.append(element('span', '', 'object'));
+    card.append(photo, element('p', product.category, 'eyebrow'), element('h2', product.name),
       element('p', product.detail), element('p', money(product.price), 'price'),
       button('Add to cart', () => change(product, 1)));
     catalog.append(card);
